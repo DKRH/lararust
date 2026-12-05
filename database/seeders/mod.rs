@@ -60,7 +60,7 @@ pub async fn database() -> laravel::Result<()> {
 
     let banner: Option<GachaBanner> = db::table("n_gacha_banners").filter(col("name").eq("Celestial Dreams")).first().await?;
     if banner.is_none() {
-        let banner: GachaBanner = create!(GachaBanner { name: Some("Celestial Dreams"), soft_pity_start: Some(75), hard_pity_start: Some(90), uprate5: Some(50.0), uprate4: Some(50.0) }).await?;
+        let banner: GachaBanner = create!(GachaBanner { name: Some("Celestial Dreams"), soft_pity_start: Some(75), hard_pity_start: Some(90), uprate5: Some(laravel::numeric::Decimal::from(50)), uprate4: Some(laravel::numeric::Decimal::from(50)) }).await?;
         for (name, rarity) in [("Astral Blade", 5), ("Celestial Staff", 5), ("Moonlight Bow", 4), ("Crimson Sword", 4), ("Azure Tome", 4), ("Iron Sword", 3), ("Wooden Bow", 3), ("Apprentice Tome", 3)] {
             let item: GachaItem = create!(GachaItem { name: Some(name), rarity: Some(rarity) }).await?;
             create!(GachaBannerItem { banner_id: banner.id, item_id: item.id }).await?;

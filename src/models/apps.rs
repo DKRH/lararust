@@ -1,4 +1,5 @@
 use laravel::model::model;
+use laravel::numeric::Decimal;
 use laravel::str::Uuid;
 use laravel::time::Timestamp;
 
@@ -196,8 +197,8 @@ pub struct GachaBanner {
     pub name: Option<String>,
     pub soft_pity_start: Option<i32>,
     pub hard_pity_start: Option<i32>,
-    pub uprate5: Option<f64>,
-    pub uprate4: Option<f64>,
+    pub uprate5: Option<Decimal>,
+    pub uprate4: Option<Decimal>,
 }
 
 #[model(table = "n_gacha_banner_items")]

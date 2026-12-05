@@ -40,5 +40,9 @@
     },
     "engines": {
         "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+    },
+    "allowScripts": {
+        "@vgpu/adapter-node@0.6.0": true,
+        "webgpu@0.4.0": true
     }
 }

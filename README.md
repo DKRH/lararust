@@ -32,3 +32,24 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+## After git clone
+git clone https://github.com/DKRH/lararust.git
+npm install
+cargo build
+cargo run -- key:generate
+laravel migrate
+laravel db:seed
+laravel dev
+
+## Build/compile into binary to VPS
+1. Compile Frontend Assets
+If your application includes frontend views or Inertia pages, bundle your assets first so they are ready in the public/ directory:
+npm run build
+
+2. Build the Release Binary
+cargo build --release
+
+3. Deploy and Run the Binary
+Copy the compiled binary alongside your .env file and the public/, resources/, and storage/ directories to your server.
